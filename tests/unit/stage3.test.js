@@ -75,6 +75,44 @@ describe('createKeyboardController (FR-01, FR-02, ТЗ-8)', () => {
     expect(onToggle).toHaveBeenCalledTimes(1);
     expect(preventDefault).toHaveBeenCalledTimes(1);
   });
+
+  it('controls seek and volume with Arrow keys when player is active, ignores otherwise', () => {
+    const onSeek = vi.fn();
+    const onVolumeDelta = vi.fn();
+    const preventDefault = vi.fn();
+    let active = false;
+
+    const kb = createKeyboardController({
+      isPlayerActive: () => active,
+      onSeek,
+      onVolumeDelta
+    });
+
+    // Не працює, поки плеєр не активний
+    kb.handleKeyDown({ key: 'ArrowRight', target: document.body, preventDefault });
+    expect(onSeek).not.toHaveBeenCalled();
+
+    // Активний плеєр: працює на body і на #btn-speak
+    active = true;
+    const speakBtn = document.createElement('button');
+    speakBtn.id = 'btn-speak';
+    const otherBtn = document.createElement('button');
+    otherBtn.id = 'btn-help';
+
+    kb.handleKeyDown({ key: 'ArrowRight', target: speakBtn, preventDefault });
+    kb.handleKeyDown({ key: 'ArrowLeft', shiftKey: true, target: document.body, preventDefault });
+    kb.handleKeyDown({ key: 'ArrowUp', target: document.body, preventDefault });
+    kb.handleKeyDown({ key: 'ArrowDown', target: speakBtn, preventDefault });
+    // Ігнорується на сторонніх кнопках
+    kb.handleKeyDown({ key: 'ArrowRight', target: otherBtn, preventDefault });
+
+    expect(onSeek).toHaveBeenNthCalledWith(1, 10);
+    expect(onSeek).toHaveBeenNthCalledWith(2, -60);
+    expect(onSeek).toHaveBeenCalledTimes(2);
+    expect(onVolumeDelta).toHaveBeenNthCalledWith(1, 10);
+    expect(onVolumeDelta).toHaveBeenNthCalledWith(2, -10);
+    expect(preventDefault).toHaveBeenCalledTimes(4);
+  });
 });
 
 describe('createAudioCues (FR-04)', () => {
@@ -155,17 +193,14 @@ describe('createTTS (FR-81, FR-83)', () => {
 });
 
 describe('createWebSpeechSTT (FR-20, FR-21)', () => {
-  it('configures continuous=false, interimResults=false, maxAlternatives=3 and returns alternatives', async () => {
+  it('accumulates continuous speech across pauses and flushes after silence debounce', async () => {
+    vi.useFakeTimers();
     let captured = null;
     class FakeSR {
       constructor() {
         captured = this;
       }
-      start() {
-        this.onresult?.({
-          results: [[{ transcript: 'пауза', confidence: 0.9 }, { transcript: 'бауза', confidence: 0.5 }]]
-        });
-      }
+      start() {}
       abort() {}
     }
     FakeSR.available = async () => 'available';
@@ -180,15 +215,38 @@ describe('createWebSpeechSTT (FR-20, FR-21)', () => {
     expect(await stt.checkLocalAvailability('uk')).toEqual({ localAvailable: true, status: 'available' });
 
     const onResult = vi.fn();
-    const started = stt.start({ lang: 'uk', onResult });
+    const onEnd = vi.fn();
+    const started = stt.start({ lang: 'uk', silenceDebounceMs: 3500, timeoutMs: 25000, onResult, onEnd });
     expect(started).toBe(true);
-    expect(captured.continuous).toBe(false);
+    expect(captured.continuous).toBe(true);
     expect(captured.interimResults).toBe(false);
     expect(captured.maxAlternatives).toBe(3);
+
+    // Перший фрагмент + пауза 2.5 с (ще НЕ завершується!)
+    captured.onresult?.({
+      resultIndex: 0,
+      results: [[{ transcript: 'знайди', confidence: 0.9 }]]
+    });
+    vi.advanceTimersByTime(2500);
+    expect(onResult).not.toHaveBeenCalled();
+
+    // Другий фрагмент після паузи + тиша 3.5 с -> об’єднує в одну фразу
+    captured.onresult?.({
+      resultIndex: 1,
+      results: [
+        [{ transcript: 'знайди', confidence: 0.9 }],
+        [{ transcript: 'новини Києва', confidence: 0.8 }]
+      ]
+    });
+    vi.advanceTimersByTime(3400);
+    expect(onResult).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(150);
     expect(onResult).toHaveBeenCalledWith([
-      { transcript: 'пауза', confidence: 0.9 },
-      { transcript: 'бауза', confidence: 0.5 }
+      { transcript: 'знайди новини Києва', confidence: expect.closeTo(0.85, 5) }
     ]);
+    expect(onEnd).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
   });
 });
 

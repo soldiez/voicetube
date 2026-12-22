@@ -1,5 +1,5 @@
 const CACHE_NAME = 'voicetube-ua-shell-v1';
-const APP_SHELL = ['/', '/index.html', '/diagnostics.html', '/manifest.webmanifest'];
+const APP_SHELL = ['/', '/index.html', '/settings.html', '/diagnostics.html', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

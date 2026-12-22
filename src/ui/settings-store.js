@@ -14,6 +14,15 @@ export const DEFAULT_SETTINGS = Object.freeze({
   outputMode: 'tts', // 'tts' | 'screen-reader'
   confirmSearch: true,
   duckOnListen: 'duck', // 'duck' | 'pause'
+  // Слухання та паузи (для літніх користувачів / повільної мови)
+  silenceDebounceSec: 3.5, // 1.5–8.0 с
+  listeningMaxSec: 25, // 10–60 с
+  // Тактильні клавіші плеєра (стрілки, без літерних гарячих клавіш)
+  arrowKeysEnabled: true,
+  seekStepSec: 10, // 5–30 с
+  seekShiftStepSec: 60, // 30–120 с
+  volumeStep: 10, // 5–15%
+  arrowVoiceFeedback: true,
   // Експериментальні функції (правило №6, AC-09): завжди вимкнені за замовчуванням
   experimental: Object.freeze({
     handsFree: false,
@@ -44,6 +53,19 @@ function sanitize(raw) {
     outputMode: src.outputMode === 'screen-reader' ? 'screen-reader' : 'tts',
     confirmSearch: typeof src.confirmSearch === 'boolean' ? src.confirmSearch : true,
     duckOnListen: src.duckOnListen === 'pause' ? 'pause' : 'duck',
+    silenceDebounceSec: Number(
+      clamp(src.silenceDebounceSec, 1.5, 8.0, DEFAULT_SETTINGS.silenceDebounceSec).toFixed(1)
+    ),
+    listeningMaxSec: Math.round(clamp(src.listeningMaxSec, 10, 60, DEFAULT_SETTINGS.listeningMaxSec)),
+    arrowKeysEnabled:
+      typeof src.arrowKeysEnabled === 'boolean' ? src.arrowKeysEnabled : DEFAULT_SETTINGS.arrowKeysEnabled,
+    seekStepSec: Math.round(clamp(src.seekStepSec, 5, 30, DEFAULT_SETTINGS.seekStepSec)),
+    seekShiftStepSec: Math.round(clamp(src.seekShiftStepSec, 30, 120, DEFAULT_SETTINGS.seekShiftStepSec)),
+    volumeStep: Math.round(clamp(src.volumeStep, 5, 15, DEFAULT_SETTINGS.volumeStep)),
+    arrowVoiceFeedback:
+      typeof src.arrowVoiceFeedback === 'boolean'
+        ? src.arrowVoiceFeedback
+        : DEFAULT_SETTINGS.arrowVoiceFeedback,
     experimental: {
       handsFree: exp.handsFree === true,
       whisperLid: exp.whisperLid === true,

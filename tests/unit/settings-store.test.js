@@ -54,6 +54,31 @@ describe('createSettingsStore (FR-60, FR-61, AC-09)', () => {
     expect(afterReset.resultsCount).toBe(5);
   });
 
+  it('clamps pause and arrow key settings within safe ranges', () => {
+    const store = createSettingsStore(createMemoryStorage());
+    expect(store.get().silenceDebounceSec).toBe(3.5);
+    expect(store.get().listeningMaxSec).toBe(25);
+    expect(store.get().arrowKeysEnabled).toBe(true);
+    expect(store.get().seekStepSec).toBe(10);
+    expect(store.get().seekShiftStepSec).toBe(60);
+    expect(store.get().volumeStep).toBe(10);
+
+    const updated = store.update({
+      silenceDebounceSec: 99,
+      listeningMaxSec: 2,
+      seekStepSec: 1,
+      seekShiftStepSec: 999,
+      volumeStep: 50,
+      arrowKeysEnabled: false
+    });
+    expect(updated.silenceDebounceSec).toBe(8.0);
+    expect(updated.listeningMaxSec).toBe(10);
+    expect(updated.seekStepSec).toBe(5);
+    expect(updated.seekShiftStepSec).toBe(120);
+    expect(updated.volumeStep).toBe(15);
+    expect(updated.arrowKeysEnabled).toBe(false);
+  });
+
   it('resets incompatible schema versions safely', () => {
     const storage = createMemoryStorage();
     storage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({ schemaVersion: 999, rate: 1.8 }));

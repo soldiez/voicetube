@@ -521,8 +521,11 @@ export function initApp(doc = document, win = window) {
     else player.pause();
     cues.playStart();
 
+    const currentSettings = store.get();
     stt.start({
       lang: langResolver.getActiveLang(),
+      silenceDebounceMs: Math.round(currentSettings.silenceDebounceSec * 1000),
+      timeoutMs: Math.round(currentSettings.listeningMaxSec * 1000),
       onResult: (alternatives) => {
         cues.playEnd();
         btnSpeak?.setAttribute('aria-pressed', 'false');
@@ -550,9 +553,34 @@ export function initApp(doc = document, win = window) {
     win,
     isGlobalSpaceEnabled: () => store.get().activationMode === 'global-space',
     isSpeakingOrListening: () => tts.isSpeaking() || stt.isListening(),
+    isPlayerActive: () => sm.getState() === STATES.PLAYING || sm.getState() === STATES.PAUSED,
+    isArrowKeysEnabled: () => store.get().arrowKeysEnabled,
+    getSeekStep: () => store.get().seekStepSec,
+    getSeekShiftStep: () => store.get().seekShiftStepSec,
+    getVolumeStep: () => store.get().volumeStep,
     onStopSpeechAndListening: stopSpeechAndListening,
     onPauseVideo: () => player.pause(),
-    onToggleListen: toggleListen
+    onToggleListen: toggleListen,
+    onSeek: (deltaSeconds) => {
+      player.seekBy(deltaSeconds);
+      if (!store.get().arrowVoiceFeedback) return;
+      const lang = langResolver.getResponseLang();
+      const sign = deltaSeconds > 0 ? '+' : '−';
+      const unit = lang === 'en' ? 's' : 'с';
+      say(`${sign}${Math.abs(deltaSeconds)} ${unit}`, { lang });
+    },
+    onVolumeDelta: (delta) => {
+      const nextVol = player.setVolume(player.getVolume() + delta);
+      if (!store.get().arrowVoiceFeedback) return;
+      const lang = langResolver.getResponseLang();
+      const label =
+        lang === 'en'
+          ? `volume ${nextVol}%`
+          : lang === 'ru'
+            ? `громкость ${nextVol}%`
+            : `гучність ${nextVol}%`;
+      say(label, { lang });
+    }
   });
   keyboard.attach();
 

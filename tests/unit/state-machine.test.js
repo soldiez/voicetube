@@ -1,11 +1,19 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createStateMachine, LISTENING_TIMEOUT_MS, STATES } from '../../src/core/state-machine.js';
+import {
+  createStateMachine,
+  LISTENING_MAX_MS,
+  LISTENING_TIMEOUT_MS,
+  SILENCE_DEBOUNCE_MS,
+  STATES
+} from '../../src/core/state-machine.js';
 
 describe('createStateMachine (ТЗ-9)', () => {
-  it('starts in IDLE and exposes 8s listening timeout', () => {
+  it('starts in IDLE and exposes 3.5s silence debounce and 25s max listening cap', () => {
     const sm = createStateMachine();
     expect(sm.getState()).toBe(STATES.IDLE);
-    expect(LISTENING_TIMEOUT_MS).toBe(8000);
+    expect(SILENCE_DEBOUNCE_MS).toBe(3500);
+    expect(LISTENING_MAX_MS).toBe(25000);
+    expect(LISTENING_TIMEOUT_MS).toBe(25000);
   });
 
   it('executes full search -> results -> playing -> paused -> endVideo flow', () => {

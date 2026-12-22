@@ -72,8 +72,10 @@ test.describe('VoiceTube UA MVP app (Stage 4)', () => {
           const text = window.__nextTranscript;
           setTimeout(() => {
             this.onresult?.({
+              resultIndex: 0,
               results: [[{ transcript: text, confidence: 0.95 }]]
             });
+            this.onend?.();
           }, 10);
         }
         abort() {}

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="description" content="VoiceTube UA — налаштування параметрів голосу, пауз та клавіш керування." />
+    <meta name="theme-color" content="#0b2545" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>VoiceTube UA — Налаштування</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти до налаштувань</a>
+
+    <header class="site-header">
+      <div class="header-row">
+        <div>
+          <h1>Налаштування VoiceTube UA</h1>
+          <p class="subtitle">
+            Зручна сторінка для налаштування мови, голосу, пауз та клавіш перед використанням.
+            Усі зміни зберігаються автоматично.
+          </p>
+        </div>
+        <nav aria-label="Навігація" class="header-nav">
+          <a class="nav-link" href="/">← Назад до VoiceTube</a>
+          <a class="nav-link" href="/diagnostics.html">Діагностика</a>
+        </nav>
+      </div>
+    </header>
+
+    <div id="live-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="live-alert" class="visually-hidden" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+    <main id="main-content">
+      <div class="toolbar" role="region" aria-label="Швидкі дії">
+        <button id="btn-test-voice" type="button" class="btn btn-primary">Перевірити голос</button>
+        <button id="btn-stop-voice" type="button" class="btn">Зупинити</button>
+        <button id="btn-undo" type="button" class="btn">Скасувати останню зміну</button>
+        <button id="btn-reset" type="button" class="btn btn-danger">Скинути до типових</button>
+      </div>
+
+      <p id="save-feedback" class="save-feedback" aria-hidden="true">Зміни зберігаються автоматично у цьому браузері.</p>
+
+      <form id="settings-form" novalidate>
+        <fieldset class="card">
+          <legend>1. Мова та озвучення</legend>
+
+          <div class="field-row">
+            <label for="opt-lang">Мова за замовчуванням</label>
+            <select id="opt-lang">
+              <option value="uk">Українська (uk)</option>
+              <option value="ru">Русский (ru)</option>
+              <option value="en">English (en)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="opt-voice">Голос синтезу мовлення</label>
+            <select id="opt-voice">
+              <option value="">Автоматичний (рекомендовано)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="opt-rate">Швидкість мовлення: <output id="out-rate" for="opt-rate">1.0×</output></label>
+            <input id="opt-rate" type="range" min="0.5" max="2.0" step="0.1" value="1.0" />
+          </div>
+
+          <div class="field-row">
+            <label for="opt-speech-volume">
+              Гучність мовлення: <output id="out-speech-volume" for="opt-speech-volume">100%</output>
+            </label>
+            <input id="opt-speech-volume" type="range" min="0" max="100" step="5" value="100" />
+          </div>
+
+          <div class="field-row">
+            <label for="opt-verbosity">Детальність підказок</label>
+            <select id="opt-verbosity">
+              <option value="detailed">Детально (краще для початківців)</option>
+              <option value="brief">Коротко</option>
+            </select>
+          </div>
+
+          <label class="checkbox-label" for="opt-screen-reader">
+            <input id="opt-screen-reader" type="checkbox" />
+            <span>Режим «через скринрідер» (вимкнути власний синтез мовлення, щоб голоси не накладалися)</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>2. Слухання та паузи</legend>
+          <p class="hint">
+            Для літніх користувачів або повільної мови збільште паузу тиші — застосунок чекатиме довше між словами.
+          </p>
+
+          <div class="field-row">
+            <label for="opt-silence-debounce">
+              Пауза тиші перед завершенням:
+              <output id="out-silence-debounce" for="opt-silence-debounce">3.5 с</output>
+            </label>
+            <input id="opt-silence-debounce" type="range" min="1.5" max="8.0" step="0.5" value="3.5" />
+          </div>
+
+          <div class="field-row">
+            <label for="opt-listening-max">
+              Максимальний час слухання:
+              <output id="out-listening-max" for="opt-listening-max">25 с</output>
+            </label>
+            <input id="opt-listening-max" type="range" min="10" max="60" step="5" value="25" />
+          </div>
+
+          <div class="field-row">
+            <label for="opt-duck">Поведінка відео під час слухання</label>
+            <select id="opt-duck">
+              <option value="duck">Приглушити до 10%</option>
+              <option value="pause">Поставити на паузу</option>
+            </select>
+          </div>
+
+          <label class="checkbox-label" for="opt-confirm-search">
+            <input id="opt-confirm-search" type="checkbox" />
+            <span>Питати підтвердження «Шукати …?» для нерозпізнаних фраз</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>3. Клавіші керування плеєром</legend>
+          <p class="hint">
+            Використовуються лише тактильні клавіші (Space, Escape, стрілки) — без гарячих клавіш на літери.
+          </p>
+
+          <label class="checkbox-label" for="opt-global-space">
+            <input id="opt-global-space" type="checkbox" />
+            <span>Глобальний <kbd>Space</kbd> запускає мікрофон з будь-якого місця (крім полів вводу)</span>
+          </label>
+
+          <label class="checkbox-label" for="opt-arrow-keys">
+            <input id="opt-arrow-keys" type="checkbox" />
+            <span>Увімкнути керування стрілками під час відео (<kbd>←</kbd>/<kbd>→</kbd> перемотування, <kbd>↑</kbd>/<kbd>↓</kbd> гучність)</span>
+          </label>
+
+          <div class="field-row">
+            <label for="opt-seek-step">Крок перемотування (<kbd>←</kbd>/<kbd>→</kbd>)</label>
+            <select id="opt-seek-step">
+              <option value="5">5 секунд</option>
+              <option value="10">10 секунд</option>
+              <option value="15">15 секунд</option>
+              <option value="30">30 секунд</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="opt-seek-shift-step">Великий крок (<kbd>Shift</kbd> + <kbd>←</kbd>/<kbd>→</kbd>)</label>
+            <select id="opt-seek-shift-step">
+              <option value="30">30 секунд</option>
+              <option value="60">60 секунд (1 хв)</option>
+              <option value="120">120 секунд (2 хв)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="opt-volume-step">Крок гучності (<kbd>↑</kbd>/<kbd>↓</kbd>)</label>
+            <select id="opt-volume-step">
+              <option value="5">5%</option>
+              <option value="10">10%</option>
+              <option value="15">15%</option>
+            </select>
+          </div>
+
+          <label class="checkbox-label" for="opt-arrow-feedback">
+            <input id="opt-arrow-feedback" type="checkbox" />
+            <span>Озвучувати короткі підказки при натисканні стрілок («+10 с», «гучність 70%»)</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>4. Пошук і результати</legend>
+
+          <div class="field-row">
+            <label for="opt-results-count">
+              Кількість результатів:
+              <output id="out-results-count" for="opt-results-count">5</output>
+            </label>
+            <input id="opt-results-count" type="range" min="3" max="10" step="1" value="5" />
+          </div>
+
+          <div class="field-row">
+            <label for="opt-results-mode">Як озвучувати результати</label>
+            <select id="opt-results-mode">
+              <option value="single">По одному (за замовчуванням)</option>
+              <option value="list">Усім списком одразу</option>
+            </select>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="cheatsheet-heading">
+        <h2 id="cheatsheet-heading">Шпаргалка голосових команд</h2>
+        <details>
+          <summary>Показати / приховати усі голосові команди</summary>
+          <ul class="cheat-list">
+            <li><strong>Пошук:</strong> «знайди …», «пошукай …», «шукай …»</li>
+            <li><strong>Навігація:</strong> «далі», «назад», «перше»…«десяте», «вибери 3», «детальніше», «повтори»</li>
+            <li><strong>Відтворення:</strong> «грай», «продовжуй», «пауза», «стоп», «що грає»</li>
+            <li><strong>Перемотування:</strong> «вперед на 30 секунд», «назад на 1 хвилину»</li>
+            <li><strong>Гучність:</strong> «гучніше», «тихіше», «гучність 50», «без звуку», «увімкни звук»</li>
+            <li><strong>Мова:</strong> «українська», «російська» / «русский», «англійська» / «english»</li>
+            <li><strong>Озвучення:</strong> «швидше», «повільніше», «інший голос», «списком», «по одному», «через скринрідер»</li>
+            <li><strong>Допомога:</strong> «допомога», «команди», «скасуй», «скинути»</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>VoiceTube UA — налаштування зберігаються локально в браузері (без облікових записів).</p>
+    </footer>
+
+    <script type="module" src="/src/settings-main.js"></script>
+  </body>
+</html>

@@ -12,15 +12,15 @@
 | Unit-тести парсера (`tests/unit/parser.test.js`, 190+ фраз `uk`/`ru`/`en`) | Vitest | `npm test` | **PASS** (210/210) |
 | Unit-тести машини станів (`tests/unit/state-machine.test.js`) | Vitest | `npm test` | **PASS** (7/7) |
 | Unit-тести `lang-resolver` (`tests/unit/lang-resolver.test.js`) | Vitest | `npm test` | **PASS** (6/6) |
-| Unit-тести `settings-store` (`tests/unit/settings-store.test.js`) | Vitest | `npm test` | **PASS** (4/4) |
+| Unit-тести `settings-store` (`tests/unit/settings-store.test.js`) | Vitest | `npm test` | **PASS** (5/5) |
 | Інтеграційні тести проксі (`tests/unit/api-proxy.test.js`, моки YouTube) | Vitest | `npm test` | **PASS** (11/11) |
-| Unit-тести етапу 3 (`tests/unit/stage3.test.js`) | Vitest + jsdom | `npm test` | **PASS** (9/9) |
+| Unit-тести етапу 3 (`tests/unit/stage3.test.js`) | Vitest + jsdom | `npm test` | **PASS** (10/10) |
 | Unit-тести етапу 5 (`tests/unit/stage5.test.js`: експериментальні прапорці) | Vitest | `npm test` | **PASS** (4/4) |
-| E2E-тести (`tests/e2e/diagnostics.spec.js` + `tests/e2e/app.spec.js`) | Playwright (Chromium) | `npm run test:e2e` | **PASS** (8/8, 4.3 с) |
-| Збірка пакету (MPA: `index.html` + `diagnostics.html` + `sw.js`) | Vite | `npm run build` | **PASS** (`main` JS 47.58 kB / gzip 15.69 kB, CSS 3.59 kB / gzip 1.31 kB) |
+| E2E-тести (`diagnostics.spec.js` + `app.spec.js` + `settings.spec.js`) | Playwright (Chromium) | `npm run test:e2e` | **PASS** (10/10) |
+| Збірка пакету (MPA: `index.html` + `settings.html` + `diagnostics.html` + `sw.js`) | Vite | `npm run build` | **PASS** |
 | Перевірка секретів (`src/`, `public/`, `dist/`, `api/`) | Node script | `npm run check:secrets` | **PASS** |
 
-Усього unit/інтеграційних тестів: **268/268 PASS**; E2E-тестів: **8/8 PASS**.
+Усього unit/інтеграційних тестів: **270/270 PASS**; E2E-тестів: **10/10 PASS**.
 
 ## Критерії приймання (AC-01..AC-09)
 
