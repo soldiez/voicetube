@@ -1,0 +1,10 @@
+{
+  "name": "VoiceTube UA",
+  "short_name": "VoiceTube",
+  "lang": "uk",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b2545",
+  "description": "Доступний голосовий вебзастосунок для пошуку та керування YouTube (етап 0: діагностика)."
+}

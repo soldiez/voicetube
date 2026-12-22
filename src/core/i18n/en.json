@@ -1,0 +1,95 @@
+{
+  "code": "en",
+  "bcp47": "en-US",
+  "name": "English",
+  "numbers": {
+    "one": 1, "first": 1,
+    "two": 2, "second": 2,
+    "three": 3, "third": 3,
+    "four": 4, "fourth": 4,
+    "five": 5, "fifth": 5,
+    "six": 6, "sixth": 6,
+    "seven": 7, "seventh": 7,
+    "eight": 8, "eighth": 8,
+    "nine": 9, "ninth": 9,
+    "ten": 10, "tenth": 10
+  },
+  "timeUnits": {
+    "second": ["seconds", "second", "sec", "secs"],
+    "minute": ["minutes", "minute", "min", "mins"]
+  },
+  "directionWords": {
+    "forward": ["forward", "ahead", "skip"],
+    "back": ["back", "backward", "rewind"]
+  },
+  "langSwitches": {
+    "uk": ["ukrainian", "українська", "украинский", "юкрейніан"],
+    "ru": ["russian", "російська", "русский", "рашн"],
+    "en": ["english", "англійська", "английский", "інгліш", "инглиш"]
+  },
+  "commands": {
+    "searchPrefixes": ["search for", "find me", "search", "find", "look up"],
+    "selectPrefixes": ["choose number", "select number", "number", "choose", "select", "pick", "result"],
+    "seekPrefixes": ["seek", "jump", "skip", "rewind"],
+    "volumeSetPrefixes": ["set volume to", "volume to", "set volume", "volume"],
+    "resultsCountWords": ["results", "result", "videos"],
+    "exact": {
+      "PLAY": ["play", "start", "watch"],
+      "RESUME": ["resume", "continue", "unpause"],
+      "PAUSE": ["pause", "hold"],
+      "STOP": ["stop", "halt", "end"],
+      "NEXT": ["next", "next video"],
+      "PREV": ["back", "previous", "previous video", "prev"],
+      "VOLUME_UP": ["louder", "volume up", "turn up"],
+      "VOLUME_DOWN": ["quieter", "softer", "volume down", "turn down"],
+      "MUTE": ["mute", "silence", "no sound"],
+      "UNMUTE": ["unmute", "sound on", "enable sound"],
+      "REPEAT": ["repeat", "say again", "again", "replay"],
+      "NOW_PLAYING": ["whats playing", "what is playing", "current video"],
+      "DETAILS": ["details", "more details", "description"],
+      "HELP": ["help", "commands", "what can i say"],
+      "RATE_UP": ["faster", "speak faster"],
+      "RATE_DOWN": ["slower", "speak slower"],
+      "VOICE": ["next voice", "change voice", "another voice"],
+      "RESULTS_MODE_LIST": ["list mode", "read as list", "read all"],
+      "RESULTS_MODE_SINGLE": ["one by one", "single mode"],
+      "SCREEN_READER_ON": ["screen reader mode", "use screen reader"],
+      "SCREEN_READER_OFF": ["own voice", "disable screen reader"],
+      "VERBOSITY_BRIEF": ["brief", "short mode"],
+      "VERBOSITY_DETAILED": ["detailed", "verbose"],
+      "ACTIVATION_SPACE": ["global space", "enable space"],
+      "ACTIVATION_BUTTON": ["button only", "disable space"],
+      "SETTINGS": ["settings", "preferences", "options"],
+      "CANCEL": ["cancel", "undo"],
+      "RESET": ["reset", "reset settings", "defaults"],
+      "CONFIRM_YES": ["yes", "sure", "confirm", "okay", "ok"],
+      "CONFIRM_NO": ["no", "nope"]
+    }
+  },
+  "ui": {
+    "speakButton": "Speak",
+    "stopButton": "Stop",
+    "confirmSearch": "Search for \"{query}\"?",
+    "langChanged": "Language changed to English.",
+    "cancelled": "Cancelled.",
+    "resetDone": "Settings reset to defaults.",
+    "privacyLocal": "Privacy mode: speech recognition runs locally on this device.",
+    "privacyCloud": "Notice: audio is processed by your browser's speech recognition service.",
+    "trilingualRetry": "Could not understand. Switching language. Скажіть команду. Скажите команду.",
+    "errors": {
+      "not-allowed": "Microphone access is denied. Allow it in browser settings or use the text search box.",
+      "no-speech": "No speech detected. Press Speak and try again.",
+      "network": "Speech recognition network error. Check your connection.",
+      "audio-capture": "Microphone not found or busy.",
+      "quota": "Daily search quota exceeded. Please try again later.",
+      "offline": "You are offline. Help, settings, stop, and pause still work."
+    },
+    "helpByState": {
+      "IDLE": "Say \"search\" and a topic, \"settings\", \"Ukrainian\", \"Russian\", or \"help\".",
+      "RESULTS": "Say \"play\", \"next\", \"back\", \"number three\", or \"details\".",
+      "PLAYING": "Say \"pause\", \"forward 30 seconds\", \"quieter\", \"what's playing\", or \"stop\".",
+      "PAUSED": "Say \"resume\", \"stop\", \"next\", or \"back\".",
+      "CONFIRMING": "Say \"yes\" or \"no\"."
+    }
+  }
+}

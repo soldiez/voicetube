@@ -1,0 +1,293 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f4f6f9;
+  --border: #b8c2d0;
+  --text: #111827;
+  --muted: #374151;
+  --primary: #0b2545;
+  --primary-hover: #134074;
+  --listening: #991b1b;
+  --focus: #d97706;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.site-header,
+main,
+.site-footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header {
+  border-bottom: 2px solid var(--primary);
+}
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: var(--primary);
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+.subtitle,
+.hint,
+.muted {
+  color: var(--muted);
+  margin: 0.25rem 0;
+}
+
+.nav-link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  padding: 0.5rem;
+}
+
+.voice-panel,
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.btn-speak {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--primary);
+  border: 3px solid var(--primary);
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+}
+
+.btn-speak:hover {
+  background: var(--primary-hover);
+}
+
+.btn-speak[aria-pressed='true'] {
+  background: var(--listening);
+  border-color: var(--listening);
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.btn {
+  appearance: none;
+  border: 2px solid var(--primary);
+  background: #ffffff;
+  color: var(--primary);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  min-height: 44px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.status-visible {
+  margin: 0.75rem 0;
+  font-weight: 600;
+  color: var(--primary);
+  min-height: 1.5rem;
+}
+
+.search-form {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.search-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.search-row input[type='search'] {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  background: #ffffff;
+}
+
+/* FR-50: видимий плеєр не менше 480×270, без накладок */
+.player-frame {
+  width: 480px;
+  max-width: 100%;
+  min-height: 270px;
+  background: #000000;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.yt-player-mount,
+.player-frame iframe {
+  display: block;
+  width: 100%;
+  min-height: 270px;
+  border: 0;
+}
+
+.results-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.result-item {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-item:last-child {
+  border-bottom: 0;
+}
+
+.result-item.is-selected {
+  font-weight: 700;
+}
+
+.settings-grid {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+  max-width: 320px;
+}
+
+.field-label select {
+  min-height: 44px;
+  font-size: 1rem;
+  padding: 0.4rem 0.5rem;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.checkbox-label input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+}
+
+.site-footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+  margin-top: 1.5rem;
+}
+
+/* FR-03: на мобільному кнопка «Говорити» займає не менше 1/3 екрана */
+@media (max-width: 768px) {
+  .btn-speak {
+    min-height: 34svh;
+    font-size: 1.85rem;
+  }
+
+  .player-frame {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

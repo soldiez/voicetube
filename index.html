@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://www.youtube.com; style-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="description" content="VoiceTube UA — доступний голосовий пошук і керування відео YouTube." />
+    <meta name="theme-color" content="#0b2545" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>VoiceTube UA — Голосовий YouTube</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+
+    <header class="site-header">
+      <div class="header-row">
+        <div>
+          <h1>VoiceTube UA</h1>
+          <p class="subtitle" id="privacy-banner">
+            Перевірка режиму приватності розпізнавання…
+          </p>
+        </div>
+        <nav aria-label="Додаткова навігація">
+          <a class="nav-link" href="/diagnostics.html">Діагностика браузера</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Live-регіони присутні в DOM із моменту завантаження (FR-80, WCAG 4.1.3) -->
+    <div id="live-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="live-alert" class="visually-hidden" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+    <main id="main-content">
+      <section aria-labelledby="voice-heading" class="voice-panel">
+        <h2 id="voice-heading">Голосове керування</h2>
+
+        <button id="btn-speak" type="button" class="btn-speak" aria-pressed="false">
+          Говорити
+        </button>
+
+        <div class="action-row">
+          <button id="btn-stop" type="button" class="btn">Стоп</button>
+          <button id="btn-help" type="button" class="btn">Допомога</button>
+        </div>
+
+        <p id="status-visible" class="status-visible" aria-hidden="true">
+          Готово. Натисніть «Говорити» і скажіть команду.
+        </p>
+
+        <form id="text-search-form" class="search-form" novalidate>
+          <label for="text-search-input">Текстовий пошук (резервний, якщо Web Speech недоступний)</label>
+          <div class="search-row">
+            <input
+              id="text-search-input"
+              type="search"
+              maxlength="200"
+              placeholder="Наприклад: новини Києва"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary">Шукати</button>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="player-heading" class="card">
+        <h2 id="player-heading">Відеоплеєр</h2>
+        <div class="player-frame" aria-label="Вбудований плеєр YouTube">
+          <div id="yt-player" class="yt-player-mount"></div>
+        </div>
+        <div class="action-row player-controls">
+          <button id="btn-prev" type="button" class="btn">Назад</button>
+          <button id="btn-play-pause" type="button" class="btn">Грай / Пауза</button>
+          <button id="btn-next" type="button" class="btn">Далі</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="results-heading" class="card">
+        <h2 id="results-heading">Результати пошуку</h2>
+        <ol id="results-list" class="results-list">
+          <li class="muted">Поки що немає результатів.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="settings-heading" class="card">
+        <h2 id="settings-heading">Швидкі налаштування</h2>
+        <div class="settings-grid">
+          <label class="field-label" for="opt-lang">
+            Мова інтерфейсу й розпізнавання
+            <select id="opt-lang">
+              <option value="uk">Українська (uk)</option>
+              <option value="ru">Русский (ru)</option>
+              <option value="en">English (en)</option>
+            </select>
+          </label>
+
+          <label class="checkbox-label" for="opt-screen-reader">
+            <input id="opt-screen-reader" type="checkbox" />
+            <span>Режим «через скринрідер» (вимкнути власний синтез)</span>
+          </label>
+
+          <label class="checkbox-label" for="opt-global-space">
+            <input id="opt-global-space" type="checkbox" />
+            <span>Глобальний Space для активації мікрофона</span>
+          </label>
+
+          <label class="checkbox-label" for="opt-confirm-search">
+            <input id="opt-confirm-search" type="checkbox" checked />
+            <span>Підтверджувати пошук нерозпізнаних фраз</span>
+          </label>
+        </div>
+        <p class="hint">
+          Клавіша <kbd>Escape</kbd> зупиняє мовлення й слухання; повторне натискання ставить відео на паузу.
+          Гарячих клавіш на літери немає. Експериментальні функції вимкнені за замовчуванням.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>VoiceTube UA — WCAG 2.2 AA, без запису аудіо, без логування запитів.</p>
+    </footer>
+
+    <script type="module" src="/src/app-main.js"></script>
+  </body>
+</html>

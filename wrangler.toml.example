@@ -1,0 +1,16 @@
+name = "voicetube-ua"
+main = "api/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[vars]
+ALLOWED_ORIGINS = "https://your-domain.example"
+REGION_DEFAULT = "UA"
+CACHE_TTL_SECONDS = "86400"
+DAILY_SEARCH_SOFT_LIMIT = "90"
+
+# Секрет задавати ТІЛЬКИ через CLI (не зберігати в git):
+# npx wrangler secret put YOUTUBE_API_KEY

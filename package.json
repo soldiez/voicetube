@@ -1,0 +1,22 @@
+{
+  "name": "voicetube-ua",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "VoiceTube UA — accessible voice-driven YouTube search and playback MVP (Stage 0: diagnostics)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check:secrets": "node scripts/check-secrets.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "jsdom": "^25.0.1",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.8"
+  }
+}

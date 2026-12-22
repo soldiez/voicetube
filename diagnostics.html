@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="description" content="VoiceTube UA — діагностика можливостей браузера (етап 0)" />
+    <meta name="theme-color" content="#0b2545" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>VoiceTube UA — Діагностика браузера (етап 0)</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+
+    <header class="site-header">
+      <h1>VoiceTube UA — Діагностика браузера</h1>
+      <p class="subtitle">
+        Етап 0: перевірка Web Speech API, <code>available()</code> /
+        <code>processLocally</code>, голосів <code>speechSynthesis</code>,
+        <code>audioTrack</code> та <code>WebGPU</code> через feature detection.
+      </p>
+    </header>
+
+    <!-- Live-регіони присутні в DOM із моменту завантаження (FR-80, WCAG 4.1.3) -->
+    <div id="live-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="live-alert" class="visually-hidden" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+    <main id="main-content">
+      <section aria-labelledby="controls-heading" class="controls-panel">
+        <h2 id="controls-heading">Керування діагностикою</h2>
+
+        <div class="button-row">
+          <button id="btn-speak-report" type="button" class="btn btn-primary">
+            Озвучити звіт
+          </button>
+          <button id="btn-stop-speech" type="button" class="btn">
+            Зупинити озвучення
+          </button>
+          <button id="btn-rerun" type="button" class="btn">
+            Повторити перевірку
+          </button>
+          <button id="btn-copy-json" type="button" class="btn">
+            Копіювати JSON-звіт
+          </button>
+        </div>
+
+        <div class="option-row">
+          <label class="checkbox-label" for="opt-screen-reader">
+            <input id="opt-screen-reader" type="checkbox" />
+            <span>Режим «через скринрідер» (вимкнути власний синтез мовлення)</span>
+          </label>
+        </div>
+
+        <p class="hint">
+          Клавіша <kbd>Escape</kbd> негайно зупиняє озвучення та активну перевірку мікрофона.
+          Гарячих клавіш на літери немає. Аудіо не записується і не зберігається.
+        </p>
+
+        <p id="ui-feedback" class="feedback" aria-hidden="true"></p>
+      </section>
+
+      <section aria-labelledby="summary-heading" class="card">
+        <h2 id="summary-heading">Короткий підсумок</h2>
+        <p id="report-summary" class="summary-text">Виконується перевірка можливостей браузера…</p>
+      </section>
+
+      <section aria-labelledby="webspeech-heading" class="card">
+        <h2 id="webspeech-heading">1. Web Speech API (розпізнавання мовлення)</h2>
+        <div id="webspeech-results"></div>
+        <div class="probe-actions">
+          <p class="hint">
+            Ручна перевірка мікрофона (необов’язково). Якщо локальне розпізнавання не підтверджене,
+            аудіо може обробляти сервіс браузера. Застосунок нічого не записує та не зберігає.
+          </p>
+          <div class="button-row" id="live-mic-buttons">
+            <button type="button" class="btn" data-probe-lang="uk-UA">Перевірити мікрофон (uk-UA)</button>
+            <button type="button" class="btn" data-probe-lang="ru-RU">Перевірити мікрофон (ru-RU)</button>
+            <button type="button" class="btn" data-probe-lang="en-US">Перевірити мікрофон (en-US)</button>
+          </div>
+          <p id="mic-probe-result" class="feedback"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="tts-heading" class="card">
+        <h2 id="tts-heading">2. speechSynthesis (синтез мовлення та голоси)</h2>
+        <div id="tts-results"></div>
+      </section>
+
+      <section aria-labelledby="webgpu-heading" class="card">
+        <h2 id="webgpu-heading">3. WebGPU та середовище (для експериментального режиму)</h2>
+        <div id="webgpu-results"></div>
+      </section>
+
+      <section aria-labelledby="raw-heading" class="card">
+        <h2 id="raw-heading">Технічний JSON-звіт (для заповнення матриці тестування)</h2>
+        <details>
+          <summary>Показати / приховати повний JSON</summary>
+          <pre id="raw-json" class="code-block" tabindex="0"></pre>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        VoiceTube UA — етап 0 (діагностика). Експериментальні функції (режим без рук, Whisper, Piper)
+        вимкнені за замовчуванням.
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
