@@ -1,3 +1,4 @@
+import { formatDuration, formatSeekDelta } from './core/format-time.js';
 import { INTENTS } from './core/intents.js';
 import { DEFAULT_LEXICONS, parseAlternatives } from './core/parser.js';
 import { createStateMachine, STATES } from './core/state-machine.js';
@@ -8,20 +9,8 @@ import { createYouTubePlayer } from './player/youtube-player.js';
 import { createAnnouncer } from './ui/announcer.js';
 import { createAudioCues } from './ui/audio-cues.js';
 import { createKeyboardController } from './ui/keyboard.js';
+import { createResumeStore, RESUME_SAVE_INTERVAL_MS } from './ui/resume-store.js';
 import { createSettingsStore } from './ui/settings-store.js';
-
-function formatDuration(seconds, lang) {
-  const sec = Math.max(0, Math.round(Number(seconds) || 0));
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  if (lang === 'en') {
-    return m > 0 ? `${m} min ${s} sec` : `${s} sec`;
-  }
-  if (lang === 'ru') {
-    return m > 0 ? `${m} мин ${s} сек` : `${s} сек`;
-  }
-  return m > 0 ? `${m} хв ${s} с` : `${s} с`;
-}
 
 function getLex(lang) {
   return DEFAULT_LEXICONS[lang] || DEFAULT_LEXICONS.uk;
@@ -45,6 +34,7 @@ export function initApp(doc = document, win = window) {
   const optConfirmSearch = doc.getElementById('opt-confirm-search');
 
   const store = createSettingsStore(win.localStorage);
+  const resumeStore = createResumeStore(win.localStorage);
   const initialSettings = store.get();
   const initialLang = resolveInitialLang({
     savedLang: initialSettings.lang,
@@ -72,6 +62,29 @@ export function initApp(doc = document, win = window) {
   let unlocked = false;
   let results = [];
   let selectedIndex = 0;
+  let resumeSaveTimer = null;
+
+  function saveCurrentPlayback() {
+    const video = player.getCurrentVideo();
+    if (!video) return;
+    resumeStore.save(video, player.getCurrentTime());
+  }
+
+  function startResumeTimer() {
+    if (resumeSaveTimer !== null) return;
+    resumeSaveTimer = win.setInterval(() => {
+      if (sm.getState() === STATES.PLAYING) {
+        saveCurrentPlayback();
+      }
+    }, RESUME_SAVE_INTERVAL_MS);
+  }
+
+  function stopResumeTimer() {
+    if (resumeSaveTimer !== null) {
+      win.clearInterval(resumeSaveTimer);
+      resumeSaveTimer = null;
+    }
+  }
 
   function say(text, { isError = false, lang = langResolver.getResponseLang() } = {}) {
     if (statusVisible) statusVisible.textContent = text;
@@ -116,9 +129,15 @@ export function initApp(doc = document, win = window) {
       const lang = langResolver.getResponseLang();
       if (ev.type === 'playing') {
         sm.transition(STATES.PLAYING);
+        startResumeTimer();
+        saveCurrentPlayback();
       } else if (ev.type === 'paused') {
+        saveCurrentPlayback();
+        stopResumeTimer();
         sm.transition(STATES.PAUSED);
       } else if (ev.type === 'ended') {
+        stopResumeTimer();
+        resumeStore.clear();
         sm.endVideo();
         const msg =
           lang === 'en'
@@ -563,11 +582,10 @@ export function initApp(doc = document, win = window) {
     onToggleListen: toggleListen,
     onSeek: (deltaSeconds) => {
       player.seekBy(deltaSeconds);
+      saveCurrentPlayback();
       if (!store.get().arrowVoiceFeedback) return;
       const lang = langResolver.getResponseLang();
-      const sign = deltaSeconds > 0 ? '+' : '−';
-      const unit = lang === 'en' ? 's' : 'с';
-      say(`${sign}${Math.abs(deltaSeconds)} ${unit}`, { lang });
+      say(formatSeekDelta(deltaSeconds, lang), { lang });
     },
     onVolumeDelta: (delta) => {
       const nextVol = player.setVolume(player.getVolume() + delta);
@@ -622,15 +640,48 @@ export function initApp(doc = document, win = window) {
     store.update({ confirmSearch: optConfirmSearch.checked });
   });
 
+  const handleVisibilitySave = () => {
+    if (doc.hidden) saveCurrentPlayback();
+  };
+  const handlePageHide = () => saveCurrentPlayback();
+  doc.addEventListener?.('visibilitychange', handleVisibilitySave);
+  win.addEventListener?.('pagehide', handlePageHide);
+
   syncSettingsUI();
   updatePrivacyBanner();
-  announcer.status('VoiceTube UA готовий. Натисніть «Говорити» і скажіть команду.');
+  focusSpeakButton();
+
+  const savedPlayback = resumeStore.load();
+  if (savedPlayback?.video) {
+    results = [savedPlayback.video];
+    selectedIndex = 0;
+    renderResults();
+    sm.transition(STATES.RESULTS);
+    sm.transition(STATES.PAUSED);
+    player.cueVideoAt(savedPlayback.video, savedPlayback.resumeSec).catch(() => {});
+
+    const lang = langResolver.getResponseLang();
+    const posText = formatDuration(savedPlayback.resumeSec, lang);
+    const msg =
+      lang === 'en'
+        ? `Last video ready: ${savedPlayback.video.title}. Position: ${posText}. Say "resume" or press Play.`
+        : lang === 'ru'
+          ? `Последнее видео готово: ${savedPlayback.video.title}. Позиция: ${posText}. Скажите «продолжай» или нажмите «Играй».`
+          : `Останнє відео готове: ${savedPlayback.video.title}. Позиція: ${posText}. Скажіть «продовжуй» або натисніть «Грай».`;
+    if (statusVisible) statusVisible.textContent = msg;
+    announcer.status(msg);
+  } else {
+    announcer.status('VoiceTube UA готовий. Натисніть «Говорити» і скажіть команду.');
+  }
 
   return {
     getState: () => sm.getState(),
     performSearch,
     handleIntent,
     destroy: () => {
+      stopResumeTimer();
+      doc.removeEventListener?.('visibilitychange', handleVisibilitySave);
+      win.removeEventListener?.('pagehide', handlePageHide);
       keyboard.detach();
       stopSpeechAndListening();
       player.destroy();

@@ -140,4 +140,32 @@ test.describe('VoiceTube UA MVP app (Stage 4)', () => {
     await page.getByRole('button', { name: 'Шукати' }).click();
     await expect(page.locator('#results-list')).toContainText('Київ Live');
   });
+
+  test('resumes saved last video cued at position - 30s with full spoken units', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'voicetube_ua_last_video',
+        JSON.stringify({
+          schemaVersion: 1,
+          video: {
+            videoId: 'saved1',
+            title: 'Збережене відео',
+            channel: 'Мій Канал',
+            durationSec: 240,
+            embeddable: true,
+            madeForKids: false,
+            description: 'Опис'
+          },
+          positionSec: 125,
+          updatedAt: '2026-12-22T08:00:00Z'
+        })
+      );
+    });
+
+    await page.goto('/');
+    await expect(page.locator('#results-list')).toContainText('Збережене відео');
+    // 125 - 30 = 95 с = 1 хвилина 35 секунд (повні слова без скорочень)
+    await expect(page.locator('#status-visible')).toContainText('1 хвилина 35 секунд');
+    await expect(page.locator('#live-status')).toContainText('1 хвилина 35 секунд');
+  });
 });

@@ -9,7 +9,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   speechVolume: 1.0,
   resultsCount: 5,
   resultsReadMode: 'single', // 'single' | 'list'
-  activationMode: 'button', // 'button' | 'global-space'
+  activationMode: 'global-space', // 'button' | 'global-space'
   verbosity: 'detailed', // 'brief' | 'detailed'
   outputMode: 'tts', // 'tts' | 'screen-reader'
   confirmSearch: true,

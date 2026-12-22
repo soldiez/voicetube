@@ -16,11 +16,12 @@
 | Інтеграційні тести проксі (`tests/unit/api-proxy.test.js`, моки YouTube) | Vitest | `npm test` | **PASS** (11/11) |
 | Unit-тести етапу 3 (`tests/unit/stage3.test.js`) | Vitest + jsdom | `npm test` | **PASS** (10/10) |
 | Unit-тести етапу 5 (`tests/unit/stage5.test.js`: експериментальні прапорці) | Vitest | `npm test` | **PASS** (4/4) |
-| E2E-тести (`diagnostics.spec.js` + `app.spec.js` + `settings.spec.js`) | Playwright (Chromium) | `npm run test:e2e` | **PASS** (10/10) |
+| Unit-тести `resume-store` і `format-time` (`tests/unit/resume-and-format.test.js`) | Vitest | `npm test` | **PASS** (6/6) |
+| E2E-тести (`diagnostics.spec.js` + `app.spec.js` + `settings.spec.js`) | Playwright (Chromium) | `npm run test:e2e` | **PASS** (11/11) |
 | Збірка пакету (MPA: `index.html` + `settings.html` + `diagnostics.html` + `sw.js`) | Vite | `npm run build` | **PASS** |
 | Перевірка секретів (`src/`, `public/`, `dist/`, `api/`) | Node script | `npm run check:secrets` | **PASS** |
 
-Усього unit/інтеграційних тестів: **270/270 PASS**; E2E-тестів: **10/10 PASS**.
+Усього unit/інтеграційних тестів: **276/276 PASS**; E2E-тестів: **11/11 PASS**.
 
 ## Критерії приймання (AC-01..AC-09)
 

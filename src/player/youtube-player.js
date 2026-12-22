@@ -113,6 +113,24 @@ export function createYouTubePlayer({
     }
   }
 
+  /**
+   * Завантажує відео на потрібну позицію у стані паузи (без автозапуску, FR-54).
+   */
+  async function cueVideoAt(video, startSeconds = 0) {
+    if (!video?.videoId) return;
+    currentVideo = video;
+    const start = Math.max(0, Math.floor(Number(startSeconds) || 0));
+    const instance = await ensurePlayer(video.videoId);
+    if (typeof instance.cueVideoById === 'function') {
+      instance.cueVideoById({ videoId: video.videoId, startSeconds: start });
+    }
+  }
+
+  function getCurrentTime() {
+    if (!player || typeof player.getCurrentTime !== 'function') return 0;
+    return Number(player.getCurrentTime() || 0);
+  }
+
   function play() {
     player?.playVideo?.();
   }
@@ -179,6 +197,8 @@ export function createYouTubePlayer({
 
   return {
     loadAndPlay,
+    cueVideoAt,
+    getCurrentTime,
     play,
     pause,
     stop,
